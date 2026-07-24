@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  images: {
+    // Next 16 defaults to [75]; the hero is worth a little more.
+    qualities: [75, 85],
+  },
+}
 
-export default nextConfig;
+export default nextConfig

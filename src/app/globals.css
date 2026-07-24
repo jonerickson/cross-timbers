@@ -1,26 +1,309 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================================
+   Cross Timbers Performance Horses — design tokens
+
+   The palette is taken from objects that physically exist in this sport, not
+   from a moodboard: watered arena dirt, Priefert green panels, and the three
+   plies of a multi-part judge's card (white, canary, pink carbon).
+   ========================================================================== */
+
+@theme {
+  --color-arena: #181410; /* watered arena dirt — warm brown-black */
+  --color-arena-2: #221b14;
+  --color-arena-3: #2f261c;
+  --color-flag: #1f3d2b; /* Priefert green — every panel, chute and flag */
+  --color-flag-deep: #152b1e;
+  --color-flag-lit: #356647;
+  --color-manila: #e8dcc0; /* score-card stock */
+  --color-manila-2: #f4ecd9;
+  --color-manila-3: #cbb994;
+  --color-canary: #f2c230; /* the yellow ply of the card */
+  --color-carbon: #d2818a; /* the pink carbon copy */
+  --color-hide: #7a5a3c; /* oiled skirting leather */
+
+  --font-display: var(--font-archivo), 'Arial Black', system-ui, sans-serif;
+  --font-body: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-martian), ui-monospace, 'SF Mono', monospace;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------------------------------------------------------------- base ---- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* keep anchor targets clear of the sticky nav */
+  scroll-padding-top: 5rem;
+  background-color: var(--color-arena);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-arena);
+  color: var(--color-manila);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-canary);
+  color: var(--color-arena);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-canary);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* -------------------------------------------------------------- display --- */
+
+/* Archivo carries a width axis. Everyone reaches for a tall condensed gothic
+   on a western site; wide, heavy Americana signage is the fresher read, and it
+   is what actually gets painted on the side of an arena. */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+}
+
+.display-wide {
+  font-variation-settings: 'wdth' 125;
+}
+
+.display-narrow {
+  font-variation-settings: 'wdth' 88;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Small all-caps utility type: draw numbers, spec keys, eyebrows. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.label-sm {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+/* Tabular figures anywhere a number can change — scores, counts, money. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-ct p + p {
+  margin-top: 1.15em;
+}
+
+/* --------------------------------------------------------------- paper ---- */
+
+/* Card stock. These panels stand in for the pages of a judge's book, so they
+   get paper behaviour: warm tint, a lit top edge, and a real tear-strip. */
+.card-stock {
+  background-color: var(--color-manila);
+  color: var(--color-arena);
+  background-image: linear-gradient(
+    104deg,
+    rgb(255 255 255 / 0.5) 0%,
+    rgb(255 255 255 / 0) 44%,
+    rgb(122 90 60 / 0.1) 100%
+  );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.4) inset,
+    0 24px 60px -30px rgb(0 0 0 / 0.9);
+}
+
+.perf-top {
+  -webkit-mask-image:
+    radial-gradient(circle at 6px 0, transparent 0 5px, #000 5.5px),
+    linear-gradient(#000, #000);
+  mask-image:
+    radial-gradient(circle at 6px 0, transparent 0 5px, #000 5.5px),
+    linear-gradient(#000, #000);
+  -webkit-mask-size:
+    12px 11px,
+    100% 100%;
+  mask-size:
+    12px 11px,
+    100% 100%;
+  -webkit-mask-position:
+    0 0,
+    0 11px;
+  mask-position:
+    0 0,
+    0 11px;
+  -webkit-mask-repeat: repeat-x, no-repeat;
+  mask-repeat: repeat-x, no-repeat;
+}
+
+/* Fine film grain over dark and photographic surfaces. Keeps large flat areas
+   from reading as flat vector, and matches the dust this sport runs in. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline in oiled leather, used to separate entries on the draw sheet. */
+.rule {
+  border-color: rgb(122 90 60 / 0.32);
+}
+
+.rule-dark {
+  border-color: rgb(24 20 16 / 0.16);
+}
+
+/* ------------------------------------------------------------ animation --- */
+
+@keyframes ct-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ct-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ct-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ct-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* Marks landing on the judge's card, one after another. Ordered by --i so the
+   whole card can stay a server component. */
+@keyframes ct-mark {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mark-in {
+  animation: ct-mark 0.36s var(--ease-out-quint) both;
+  animation-delay: calc(0.45s + var(--i, 0) * 0.105s);
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-in {
+  animation: ct-rise 0.8s var(--ease-out-quint) both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+.marquee-track {
+  animation: ct-marquee 60s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.blink {
+  animation: ct-blink 1.6s steps(1, end) infinite;
+}
+
+/* Pattern traces draw themselves once in view. */
+.trace {
+  stroke-dasharray: var(--len, 1400);
+  stroke-dashoffset: var(--len, 1400);
+}
+
+.trace.is-in {
+  animation: ct-draw 2.4s var(--ease-out-quint) forwards;
+  animation-delay: var(--trace-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-in {
+    opacity: 1;
+    animation: none;
+  }
+
+  .marquee-track,
+  .blink {
+    animation: none;
+  }
+
+  /* Reduced motion still gets the finished artefact: the pattern renders
+     already drawn, and the judge's card renders already scored. */
+  .trace,
+  .trace.is-in {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  /* The card renders already scored rather than staggering in from nothing. */
+  .mark-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
 }

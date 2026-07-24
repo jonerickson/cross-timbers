@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cross Timbers Performance Horses
 
-## Getting Started
-
-First, run the development server:
+A landing-page prototype for a fictional western performance horse program in Weatherford,
+Texas — reining, cutting, reined cow horse, barrel racing, colt starting and ranch
+versatility. One page; the navigation simulates the rest of the site.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What the design is built out of
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The brief left the visual direction open, so the direction comes from the sport's own
+material world rather than from a moodboard. Everything below is a real object at a real
+show.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**The judge's card.** A reined cow horse run is scored in three parts — herd work, rein
+work, fence work — and every maneuver inside them is marked from −1½ to +1½ against a 70.
+So the page opens with a run being scored rather than with a stat block: marks land in
+order, the composite settles at 224½, and the card's language (marks, back numbers,
+perforated stock) becomes the design system for everything after it. The marks on the card
+add up — 70 plus the marks in each block is that block's score, and the three blocks are
+the composite.
 
-## Learn More
+**The draw sheet.** A class is run in a numbered running order, so the page is laid out as
+one. Each section is an entry with a draw position down the left. The numbering earns its
+place because a horse's career genuinely is a sequence: colts at two, futurity at three,
+derby at four and five, bridle horse at six.
 
-To learn more about Next.js, take a look at the following resources:
+**The palette** comes from a judge's booth, not a swatch library:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| token    | hex       | source                                                                                                   |
+| -------- | --------- | -------------------------------------------------------------------------------------------------------- |
+| `arena`  | `#181410` | watered arena dirt — a warm brown-black, not a neutral one                                               |
+| `flag`   | `#1f3d2b` | Priefert green, the colour of every panel, chute and mechanical flag in the sport                        |
+| `manila` | `#e8dcc0` | score-card stock, deliberately goldenrod rather than cream                                               |
+| `canary` | `#f2c230` | the yellow ply of a multi-part judge's card                                                              |
+| `carbon` | `#d2818a` | the pink carbon copy — the one real risk on the page, spent on a single pull quote and on negative marks |
+| `hide`   | `#7a5a3c` | oiled skirting leather, for rules and hairlines                                                          |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Type**, each chosen against the obvious pick for the genre:
 
-## Deploy on Vercel
+- **Archivo**, set wide on its width axis, for display. Everyone reaches for a tall
+  condensed gothic on a western site; wide heavy Americana signage is the fresher read, and
+  it is what actually gets painted on the side of an arena.
+- **Newsreader** for running copy — a serif under a heavy sans display, inverting the usual
+  serif-display/sans-body pairing.
+- **Martian Mono** for anything that is a number on a card: scores, marks, back numbers,
+  spec sheets.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**The mark** is a registered livestock brand, read left to right the way a brand is called:
+bar over C, then cross. Bar C Cross.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**The people are back numbers, not portraits.** Nobody photographs their own crew the way
+stock photography photographs cowboys, so each trainer gets the paper number they show
+under. It is on-brand, and it avoids four uncanny stock headshots.
+
+## Content
+
+Cross Timbers is invented — the people, horses, records, results and rates are made up.
+Everything structural around them is real, because that is what makes the copy credible to
+someone who actually shows: the associations (NRHA, NCHA, NRCHA, AQHA), the aged-event
+calendar (NCHA Futurity and NRHA Futurity in November, NRCHA Snaffle Bit Futurity in the
+fall), the scoring conventions, the maneuvers, the penalties, and Parker County's standing
+as the centre of the industry.
+
+Two things the real sites in this vertical do not do, which this one does: it publishes the
+day rate, and it publishes the costs that are _not_ in the day rate.
+
+Copy lives in `src/content/` so it can be edited without touching layout.
+
+## Images
+
+Every photograph is a real, free-license image from Unsplash, downloaded and self-hosted in
+`public/photo/` — no placeholders, no hotlinking. Each one was opened and looked at before
+it was assigned to a slot. Photographer and source URL for all fifteen are in
+[`public/photo/CREDITS.md`](public/photo/CREDITS.md).
+
+## Technical
+
+Next.js 16 (App Router), TypeScript, Tailwind v4 with CSS-first tokens, `next/font`.
+
+**No dependencies beyond the framework.** The pattern diagrams, icons, marquee, tab list,
+scroll reveals and form are all hand-rolled, which is what keeps the identity from looking
+like a component library. Server Components by default; the client islands are the judge's
+card, the discipline picker, the pattern traces, the nav and the form.
+
+The six arena diagrams are SVG paths that measure their own length on mount and draw
+themselves once in view. They are geometrically real: the reining pattern puts its
+right-hand circles above the centre marker and its left-hand circles below, meeting where
+the lead change belongs; the cloverleaf turns the first barrel one way and the other two
+the opposite way.
+
+Verified: builds clean, no console errors or warnings, every image has alt text, one `h1`,
+no duplicate ids, arrow keys drive the discipline tablist, the form validates and focuses
+the first invalid field, and `prefers-reduced-motion` renders the finished artefacts — the
+card already scored at 224½, the patterns already drawn.
+
+## Not built
+
+Other route pages, a CMS, a form backend, auth. The navigation simulates them, as the brief
+asked. The form is client-side only and says so.
