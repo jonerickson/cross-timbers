@@ -1,14 +1,44 @@
 # Cross Timbers Performance Horses
 
-A landing-page prototype for a fictional western performance horse program in Weatherford,
-Texas — reining, cutting, reined cow horse, barrel racing, colt starting and ranch
-versatility. One page; the navigation simulates the rest of the site.
+**A landing-page prototype for a fictional western performance horse program in Weatherford,
+Texas**, and an exercise in building an identity out of a subject's own artifacts: judge's
+cards, draw sheets, back numbers and arena patterns.
+
+![The Cross Timbers landing page: "Every ride gets a score" beside a filled-in judge's card](docs/screenshots/hero.jpg)
+
+It covers reining, cutting, reined cow horse, barrel racing, colt starting and ranch
+versatility on a single page; the navigation simulates the rest of the site.
+
+- **A run scored in front of you.** The opening judge's card adds up, mark by mark, to 224½.
+- **Six patterns that draw themselves.** Each discipline has its own arena diagram.
+- **No UI libraries.** Next.js, React and Tailwind; everything else is hand-rolled.
+- **Accessible motion.** With reduced motion on, every animation arrives already finished.
+
+| Pick a discipline                                                                                | Read the card                                                                                                              |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| ![The discipline picker showing reining and its arena pattern](docs/screenshots/disciplines.jpg) | ![The scoring section, with the mark scale from minus one and a half to plus one and a half](docs/screenshots/scoring.jpg) |
+| **Know the rate**                                                                                | **On a phone**                                                                                                             |
+| ![The rates section, with published day rates](docs/screenshots/rates.jpg)                       | <img src="docs/screenshots/mobile.jpg" alt="The landing page on a phone" width="240">                                      |
+
+## Getting started
+
+You will need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/jonerickson/cross-timbers.git
+cd cross-timbers
 npm install
 npm run dev      # http://localhost:3000
-npm run build
 ```
+
+| Command          | What it does                                       |
+| ---------------- | -------------------------------------------------- |
+| `npm run dev`    | Development server                                 |
+| `npm run build`  | Production build (downloads the fonts from Google) |
+| `npm start`      | Serve the production build                         |
+| `npm run lint`   | ESLint                                             |
+| `npm run types`  | TypeScript, without emitting                       |
+| `npm run format` | Prettier, writing changes                          |
 
 ## What the design is built out of
 
@@ -84,8 +114,8 @@ Next.js 16 (App Router), TypeScript, Tailwind v4 with CSS-first tokens, `next/fo
 
 **No dependencies beyond the framework.** The pattern diagrams, icons, marquee, tab list,
 scroll reveals and form are all hand-rolled, which is what keeps the identity from looking
-like a component library. Server Components by default; the client islands are the judge's
-card, the discipline picker, the pattern traces, the nav and the form.
+like a component library. Server Components by default; the client islands are the
+discipline picker, the pattern traces, the scroll reveals, the nav and the form.
 
 The six arena diagrams are SVG paths that measure their own length on mount and draw
 themselves once in view. They are geometrically real: the reining pattern puts its
@@ -97,6 +127,18 @@ Verified: builds clean, no console errors or warnings, every image has alt text,
 no duplicate ids, arrow keys drive the discipline tablist, the form validates and focuses
 the first invalid field, and `prefers-reduced-motion` renders the finished artefacts — the
 card already scored at 224½, the patterns already drawn.
+
+### Where things live
+
+```
+src/app/                  The page, layout, design tokens and social image
+src/components/           Judge's card, arena patterns, nav, brand mark
+src/components/sections/  One file per section of the page
+src/content/              All the copy, records and rates
+src/lib/photos.ts         The photographs
+public/photo/             The image files and their credits
+docs/screenshots/         The pictures in this README
+```
 
 ## Not built
 
